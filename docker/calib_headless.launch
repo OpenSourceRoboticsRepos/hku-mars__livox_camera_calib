@@ -1,0 +1,8 @@
+<launch>
+  <!-- Headless version of launch/calib.launch and launch/multi_calib.launch (no rviz).
+       node:=lidar_camera_calib (single scene) or lidar_camera_multi_calib (multi scene). -->
+  <arg name="calib_yaml"/>
+  <arg name="node" default="lidar_camera_calib"/>
+  <rosparam command="load" file="$(arg calib_yaml)" />
+  <node pkg="livox_camera_calib" type="$(arg node)" name="$(arg node)" output="screen" required="true"/>
+</launch>
